@@ -1,4 +1,4 @@
-﻿function Get-WseAdminActivityReport {
+function Get-WseAdminActivityReport {
     [CmdletBinding()]
     param(
         [datetime]$FromUtc = [datetime]::UtcNow.AddDays(-30),
@@ -20,6 +20,11 @@
     $to = $ToUtc.ToUniversalTime()
     if ($to -lt $from) { throw 'ToUtc must be at or after FromUtc.' }
 
+    # Preserve wire timestamps for schema validation on PowerShell 7.5 and later.
+    $jsonOptions = @{}
+    if ((Get-Command ConvertFrom-Json).Parameters.ContainsKey('DateKind')) {
+        $jsonOptions.DateKind = 'String'
+    }
     $events = New-Object System.Collections.Generic.List[object]
     $seen = @{}
     $invalid = 0
@@ -35,7 +40,7 @@
             foreach ($line in [System.IO.File]::ReadLines($file.FullName)) {
                 if ([string]::IsNullOrWhiteSpace($line)) { continue }
                 try {
-                    $item = $line | ConvertFrom-Json -ErrorAction Stop
+                    $item = $line | ConvertFrom-Json @jsonOptions -ErrorAction Stop
                     if ($null -eq $item -or $item -isnot [System.Management.Automation.PSCustomObject]) { $invalid++; continue }
                     $propertyNames = @($item.PSObject.Properties | ForEach-Object { $_.Name })
                     if (@($required | Where-Object { $_ -notin $propertyNames }).Count -gt 0 -or @($propertyNames | Where-Object { $_ -notin $required }).Count -gt 0 -or

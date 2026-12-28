@@ -1,4 +1,6 @@
 [
+  {"prompt": "set up my workspace", "expected": "windows-development-workstation", "kind": "positive"},
+  {"prompt": "configure a developer workstation with GitHub repository selection", "expected": "windows-development-workstation", "kind": "positive"},
   {
     "prompt": "inventory this Windows 11 laptop",
     "expected": "windows-system-inventory",

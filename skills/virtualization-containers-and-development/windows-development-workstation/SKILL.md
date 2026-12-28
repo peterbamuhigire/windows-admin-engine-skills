@@ -1,6 +1,6 @@
 ---
 name: windows-development-workstation
-description: Use when inventorying or planning a repeatable Windows developer workstation with PowerShell, Python, Git, SDKs, WSL, certificates, and test VMs; use patch-management for general endpoint updates.
+description: Use when setting up a developer workspace with GitHub, or when inventorying or planning a repeatable Windows developer workstation with PowerShell, Python, Git, SDKs, WSL, certificates, and test VMs; use patch-management for general endpoint updates.
 metadata:
   portable: true
   compatible_with: [claude-code, codex]
@@ -11,6 +11,8 @@ metadata:
 <!-- dual-compat-start -->
 
 ## Use when
+
+- For "set up my workspace" or a developer workstation, follow [guided workspace setup](workspace.md) first. Keep this path separate from server provisioning.
 
 - Baseline or reproduce a Windows developer toolchain.
 - Plan approved PowerShell, Python, Git, .NET, Node, WSL, SDK, or VM installation.

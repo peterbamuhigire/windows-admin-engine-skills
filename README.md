@@ -1,5 +1,7 @@
 # Windows Administration Skills Engine
 
+[Set up a development workspace](skills/virtualization-containers-and-development/windows-development-workstation/workspace.md) with guided stack and repository selection.
+
 A set of 20 skills that guide an AI agent or an operator through safe work on Windows workstations, Windows Server, Active Directory and hybrid fleets. A hub skill routes each request to one specialist and gives it a risk class from R0 (read-only discovery) to R5 (destructive or hard to reverse).
 
 Changes are previewed first and need before and after evidence, explicit authority and a recovery path. Missing lab or live evidence is recorded as `NOT_ASSESSED`, never inferred.
